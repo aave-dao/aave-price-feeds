@@ -47,8 +47,6 @@ xlayer = "${RPC_XLAYER}"
 monad = "${RPC_MONAD}"
 arc = "${RPC_ARC}"
 
-# Etherscan V2 uses the exported ETHERSCAN_API_KEY and Foundry's chain defaults.
-# Other explorers require an explicit verifier URL when no default is available.
 [etherscan]
 metis = { key = "any", chainId = 1088, url = 'https://andromeda-explorer.metis.io/' }
 zksync = { key = "${ETHERSCAN_API_KEY_ZKSYNC}", chain = 324 }
