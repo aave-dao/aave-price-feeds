@@ -1271,7 +1271,6 @@ contract DeployPAXGyEthereum is EthereumScript {
 
 contract DeployLongTailOracleAdaptersEthereum is EthereumScript {
   function run() external broadcast {
-    // https://governance.aave.com/t/arfc-oracle-deprecation-for-long-tail-assets-across-aave-v2-and-v3/25400
     LongTailOracleAdapters.deployAll(block.chainid);
   }
 }
