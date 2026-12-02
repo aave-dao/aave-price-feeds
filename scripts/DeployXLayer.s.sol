@@ -8,6 +8,7 @@ import {MiscXLayer} from 'aave-address-book/MiscXLayer.sol';
 import {SafeCast} from 'openzeppelin-contracts/contracts/utils/math/SafeCast.sol';
 
 import {XStakedPriceCapAdapter, IPriceCapAdapter} from '../src/contracts/lst-adapters/XStakedPriceCapAdapter.sol';
+import {CLRatePriceCapAdapter} from '../src/contracts/CLRatePriceCapAdapter.sol';
 import {PriceCapAdapterStable} from '../src/contracts/PriceCapAdapterStable.sol';
 import {OneUSDFixedAdapter} from '../src/contracts/misc-adapters/OneUSDFixedAdapter.sol';
 import {IChainlinkAggregator} from '../src/interfaces/IPriceCapAdapter.sol';
@@ -28,6 +29,12 @@ library CapAdaptersCodeXLayer {
 
   address public constant PT_USDG_29_OCT_2026 = 0x9a09a9E491DB3dd8Ada5B1B889991AC9Ad5fd362;
   address public constant PT_USDG_25_FEB_2027 = 0x5eA1F184af5Ced57725213D8267B5c4C834557D4;
+
+  address public constant SYRUPUSDC_USDC_EXCHANGE_RATE = 0x04c00259887Cc94764DF190c8D3663c765618204;
+  uint48 public constant SYRUPUSDC_MINIMUM_SNAPSHOT_DELAY = 7 days;
+  uint104 public constant SYRUPUSDC_SNAPSHOT_RATIO = 1_193754836047506488;
+  uint48 public constant SYRUPUSDC_SNAPSHOT_TIMESTAMP = 1795030933; // Nov-18-2026
+  uint16 public constant SYRUPUSDC_MAX_YEARLY_RATIO_GROWTH_PERCENT = 8_05;
 
   function xOKSOLAdapterCode() internal pure returns (bytes memory) {
     return
@@ -111,6 +118,27 @@ library CapAdaptersCodeXLayer {
             assetToUsdAggregator: IChainlinkAggregator(CL_USDG_USD_FEED),
             adapterDescription: 'Capped USDG / USD',
             priceCap: int256(1.04 * 1e8)
+          })
+        )
+      );
+  }
+
+  function syrupUSDCAdapterCode() internal pure returns (bytes memory) {
+    return
+      abi.encodePacked(
+        type(CLRatePriceCapAdapter).creationCode,
+        abi.encode(
+          IPriceCapAdapter.CapAdapterParams({
+            aclManager: AaveV3XLayer.ACL_MANAGER,
+            baseAggregatorAddress: AaveV3XLayerAssets.USDC_ORACLE,
+            ratioProviderAddress: SYRUPUSDC_USDC_EXCHANGE_RATE,
+            pairDescription: 'Capped SyrupUSDC / USDC / USD',
+            minimumSnapshotDelay: SYRUPUSDC_MINIMUM_SNAPSHOT_DELAY,
+            priceCapParams: IPriceCapAdapter.PriceCapUpdateParams({
+              snapshotRatio: SYRUPUSDC_SNAPSHOT_RATIO,
+              snapshotTimestamp: SYRUPUSDC_SNAPSHOT_TIMESTAMP,
+              maxYearlyRatioGrowthPercent: SYRUPUSDC_MAX_YEARLY_RATIO_GROWTH_PERCENT
+            })
           })
         )
       );
@@ -200,5 +228,11 @@ contract DeployPtUSDG08OCT2026XLayer is XLayerScript {
 contract DeployPtUSDG25FEB2027XLayer is XLayerScript {
   function run() external broadcast {
     GovV3Helpers.deployDeterministic(CapAdaptersCodeXLayer.ptUSDGFebruary2027AdapterCode());
+  }
+}
+
+contract DeploySyrupUSDCXLayer is XLayerScript {
+  function run() external broadcast {
+    GovV3Helpers.deployDeterministic(CapAdaptersCodeXLayer.syrupUSDCAdapterCode());
   }
 }
