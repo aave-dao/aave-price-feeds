@@ -6,6 +6,7 @@ import {ScrollScript} from 'solidity-utils/contracts/utils/ScriptUtils.sol';
 import {AaveV3Scroll, AaveV3ScrollAssets} from 'aave-address-book/AaveV3Scroll.sol';
 
 import {CLRatePriceCapAdapter, IPriceCapAdapter} from '../src/contracts/CLRatePriceCapAdapter.sol';
+import {WindDownFixedPriceAdapters} from './WindDownFixedPriceAdapters.sol';
 
 library CapAdaptersCodeScroll {
   address public constant weETH_eETH_AGGREGATOR = 0x57bd9E614f542fB3d6FeF2B744f3B813f0cc1258;
@@ -35,5 +36,11 @@ library CapAdaptersCodeScroll {
 contract DeployWeEthScroll is ScrollScript {
   function run() external broadcast {
     GovV3Helpers.deployDeterministic(CapAdaptersCodeScroll.weETHAdapterCode());
+  }
+}
+
+contract DeployWindDownAdaptersScroll is ScrollScript {
+  function run() external broadcast {
+    WindDownFixedPriceAdapters.deployAll(block.chainid);
   }
 }
