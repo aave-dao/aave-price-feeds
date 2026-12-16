@@ -39,12 +39,16 @@ SCRIPT_gnosis := DeployGnosis
 SCRIPT_xlayer := DeployXLayer
 SCRIPT_monad := DeployMonad
 SCRIPT_arc := DeployArc
+SCRIPT_metis := DeployMetis
+SCRIPT_zksync := DeployZkSync
 
 ## Per-chain verifier overrides: chains default to etherscan via --verify; chains on other explorers
 ## need explicit flags. Empty for any chain without an entry below.
 VERIFIER_ink := --verifier blockscout --verifier-url https://explorer.inkonchain.com/api/
 VERIFIER_xlayer := --verifier oklink --verifier-url https://www.oklink.com/api/v5/explorer/contract/verify-source-code-plugin/xlayer
 VERIFIER_arc := --verifier blockscout --verifier-url https://explorer.arc.io/api/
+VERIFIER_metis := --verifier blockscout --verifier-url https://andromeda-explorer.metis.io/api/
+VERIFIER_soneium := --verifier blockscout --verifier-url https://soneium.blockscout.com/api/
 
 ### usage: make deploy adapter=WeEth chain=mainnet
 deploy:
@@ -52,24 +56,24 @@ deploy:
 		echo "usage: make deploy adapter=WeEth chain=mainnet"; exit 1; fi
 	@script="${SCRIPT_$(chain)}"; \
 	if [ -z "$$script" ]; then echo "unknown chain: $(chain)"; exit 1; fi; \
-	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags) ${VERIFIER_$(chain)}"; \
-	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags) ${VERIFIER_$(chain)}
+	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)"; \
+	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)
 
 deploy-pk:
 	@if [ -z "$(adapter)" ] || [ -z "$(chain)" ]; then \
 		echo "usage: make deploy-pk adapter=WeEth chain=mainnet"; exit 1; fi
 	@script="${SCRIPT_$(chain)}"; \
 	if [ -z "$$script" ]; then echo "unknown chain: $(chain)"; exit 1; fi; \
-	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-pk) ${VERIFIER_$(chain)}"; \
-	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-pk) ${VERIFIER_$(chain)}
+	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-pk) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)"; \
+	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-pk) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)
 
 deploy-acc:
 	@if [ -z "$(adapter)" ] || [ -z "$(chain)" ] || [ -z "$(account)" ]; then \
 		echo "usage: make deploy-acc adapter=WeEth chain=mainnet account=deployer"; exit 1; fi
 	@script="${SCRIPT_$(chain)}"; \
 	if [ -z "$$script" ]; then echo "unknown chain: $(chain)"; exit 1; fi; \
-	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-acc) ${VERIFIER_$(chain)}"; \
-	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-acc) ${VERIFIER_$(chain)}
+	echo "forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-acc) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)"; \
+	forge script scripts/$$script.s.sol:Deploy$(adapter) --rpc-url $(chain) $(common-flags-acc) ${VERIFIER_$(chain)} $(if $(legacy),--legacy)
 
 # Utilities
 download :; cast source --chain ${chain} -d src/etherscan/${chain}_${address} ${address}
