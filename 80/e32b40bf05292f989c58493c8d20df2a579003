@@ -1,0 +1,27 @@
+tests/CLSynchronicityPriceAdapterPegToBaseTest.t.sol
+  s_01e2846b334792::t_0cbc1ac43b864c 243,257
+tests/adapters/syrupUSDCPriceCapAdapterTest.t.sol
+  s_01e2846b334792::t_0cbc1ac43b864c 88
+foundry.lock
+  s_01e2846b334792::t_43046d3e88aeec 5
+lib/aave-address-book
+  s_01e2846b334792::t_5f7c493673a924 1
+scripts/DeployTempo.s.sol
+  s_01e2846b334792::t_cf2cf972425afc 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80e32b40bf05292f989c58493c8d20df2a579003",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
