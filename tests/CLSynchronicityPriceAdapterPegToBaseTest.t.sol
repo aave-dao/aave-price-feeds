@@ -240,7 +240,7 @@ contract CLrETHSynchronicityPriceAdapterTestBase is Test {
 
   function testLatestAnswerWstEth() public {
     CLSynchronicityPriceAdapterPegToBase adapter = new CLSynchronicityPriceAdapterPegToBase(
-      ChainlinkBase.ETH__USD,
+      ChainlinkBase.SVR_ETH__USD,
       ChainlinkBase.wstETH_stETH_Exchange_Rate,
       8,
       'wstETH/ETH/USD'
@@ -254,7 +254,7 @@ contract CLrETHSynchronicityPriceAdapterTestBase is Test {
 
   function testLatestAnswerCbEth() public {
     CLSynchronicityPriceAdapterPegToBase adapter = new CLSynchronicityPriceAdapterPegToBase(
-      ChainlinkBase.ETH__USD,
+      ChainlinkBase.SVR_ETH__USD,
       ChainlinkBase.CBETH__ETH,
       8,
       'cbETH/ETH/USD'
