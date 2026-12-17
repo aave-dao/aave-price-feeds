@@ -125,7 +125,7 @@ The `latestRoundData()` function is not required by the Aave V4 Oracle. Adapters
 ## Repository history
 
 > [!NOTE]  
-> Following the [Multichain Strategy Proposal](https://governance.aave.com/t/arfc-focussing-the-aave-v3-multichain-strategy-phase-1/23954), Soneium and zkSync scripts and tests have been removed from this repository. For deployed adapter addresses, please consult the [address-book](https://github.com/aave-dao/aave-address-book) repository.
+> Following the [Multichain Strategy Proposal](https://governance.aave.com/t/arfc-focussing-the-aave-v3-multichain-strategy-phase-1/23954), Soneium and zkSync scripts and tests have been removed from this repository. The fixed-price adapters for the [wind-down](https://governance.aave.com/t/direct-to-aip-wind-down-of-deprecated-aave-v3-markets/26742) of the Scroll, Metis, zkSync and Soneium markets are the exception, in `scripts/WindDownFixedPriceAdapters.sol`. For deployed adapter addresses, please consult the [address-book](https://github.com/aave-dao/aave-address-book) repository.
 
 - The original contracts of this repository were developed inside the
   [CL Synchronicity Price Adapter](https://github.com/bgd-labs/cl-synchronicity-price-adapter) repository.

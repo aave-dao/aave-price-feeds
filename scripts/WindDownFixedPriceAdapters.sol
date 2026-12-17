@@ -2,6 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {GovV3Helpers} from 'aave-helpers/GovV3Helpers.sol';
+import {ChainIds} from 'solidity-utils/contracts/utils/ChainHelpers.sol';
 import {FixedPriceAdapter} from '../src/contracts/misc-adapters/FixedPriceAdapter.sol';
 import {AaveV3Metis} from 'aave-address-book/AaveV3Metis.sol';
 import {AaveV3Scroll} from 'aave-address-book/AaveV3Scroll.sol';
@@ -17,13 +18,8 @@ library WindDownFixedPriceAdapters {
     address acl;
   }
 
-  uint256 internal constant SCROLL = 534352;
-  uint256 internal constant METIS = 1088;
-  uint256 internal constant ZKSYNC = 324;
-  uint256 internal constant SONEIUM = 1868;
-
   function specs(uint256 chain) internal pure returns (Spec[] memory result) {
-    if (chain == SCROLL) {
+    if (chain == ChainIds.SCROLL) {
       address acl = address(AaveV3Scroll.ACL_MANAGER);
       result = new Spec[](4);
       result[0] = Spec('WETH', 136_303_000_000, acl); // $1,363.03
@@ -32,7 +28,7 @@ library WindDownFixedPriceAdapters {
       result[3] = Spec('weETH', 151_379_000_000, acl); // $1,513.79
       return result;
     }
-    if (chain == METIS) {
+    if (chain == ChainIds.METIS) {
       address acl = address(AaveV3Metis.ACL_MANAGER);
       result = new Spec[](5);
       result[0] = Spec('m.DAI', 100_000_000, acl); // $1.00
@@ -42,7 +38,7 @@ library WindDownFixedPriceAdapters {
       result[4] = Spec('WETH', 136_701_000_000, acl); // $1,367.01
       return result;
     }
-    if (chain == ZKSYNC) {
+    if (chain == ChainIds.ZKSYNC) {
       address acl = address(AaveV3ZkSync.ACL_MANAGER);
       result = new Spec[](8);
       result[0] = Spec('USDC', 100_000_000, acl); // $1.00
@@ -55,7 +51,7 @@ library WindDownFixedPriceAdapters {
       result[7] = Spec('wrsETH', 148_848_000_000, acl); // $1,488.48
       return result;
     }
-    if (chain == SONEIUM) {
+    if (chain == ChainIds.SONEIUM) {
       address acl = address(AaveV3Soneium.ACL_MANAGER);
       result = new Spec[](3);
       result[0] = Spec('WETH', 136_880_000_000, acl); // $1,368.80
@@ -85,6 +81,8 @@ library WindDownFixedPriceAdapters {
   function deployAll(uint256 chain) internal returns (address[] memory deployed) {
     Spec[] memory s = specs(chain);
     deployed = new address[](s.length);
-    for (uint256 i; i < s.length; i++) deployed[i] = deploy(s[i]);
+    for (uint256 i; i < s.length; i++) {
+      deployed[i] = deploy(s[i]);
+    }
   }
 }
