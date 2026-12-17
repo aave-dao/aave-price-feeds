@@ -149,7 +149,6 @@ library CapAdaptersCodePlasma {
       );
   }
 
-
   function ptSUSDeJanuary2027AdapterCode() internal pure returns (bytes memory) {
     return
       abi.encodePacked(
