@@ -85,7 +85,7 @@ contract syrupUSDCArcTest is CLAdapterBaseTest {
   function test_arcParams() public {
     IPriceCapAdapter adapter = _createAdapter();
 
-    assertEq(address(adapter.ACL_MANAGER()), MiscArc.ACL_MANAGER);
+    assertEq(address(adapter.ACL_MANAGER()), address(MiscArc.ACL_MANAGER));
     assertEq(
       address(adapter.BASE_TO_USD_AGGREGATOR()),
       CapAdaptersCodeArc.USDC_SVR_CAPPED_ADAPTER
