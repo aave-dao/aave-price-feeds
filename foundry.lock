@@ -2,7 +2,7 @@
   "lib/aave-address-book": {
     "branch": {
       "name": "main",
-      "rev": "8d51d3edd585c23c04bafbc22fc9d195b596c3be"
+      "rev": "bef42df11b0503a90f37bab6eafad61ce78fbb73"
     }
   },
   "lib/aave-helpers": {

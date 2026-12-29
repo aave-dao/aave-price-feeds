@@ -40,6 +40,7 @@ megaeth = "${RPC_MEGAETH}"
 xlayer = "${RPC_XLAYER}"
 monad = "${RPC_MONAD}"
 arc = "${RPC_ARC}"
+tempo = "${RPC_TEMPO}"
 
 [etherscan]
 mainnet = { key = "${ETHERSCAN_API_KEY_MAINNET}", chainId = 1 }
