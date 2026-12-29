@@ -10,6 +10,9 @@ import {PriceCapAdapterStable, IPriceCapAdapterStable, IChainlinkAggregator} fro
 import {CLRatePriceCapAdapter, IPriceCapAdapter} from '../src/contracts/CLRatePriceCapAdapter.sol';
 
 library CapAdaptersCodeArbitrum {
+  address public constant USDG_CAPPED_ADAPTER = 0xf6bDD632625425cE368Bb19Af5A01C3C0344EB1D;
+  address public constant SYRUPUSDG_USDG_EXCHANGE_RATE = 0x6b1aBf37cFB16deedD27D7C23168e7dF4feD8AFF;
+
   function weETHAdapterCode() internal pure returns (bytes memory) {
     return
       abi.encodePacked(
@@ -175,6 +178,27 @@ library CapAdaptersCodeArbitrum {
       );
   }
 
+  function syrupUSDGAdapterCode() internal pure returns (bytes memory) {
+    return
+      abi.encodePacked(
+        type(CLRatePriceCapAdapter).creationCode,
+        abi.encode(
+          IPriceCapAdapter.CapAdapterParams({
+            aclManager: AaveV3Arbitrum.ACL_MANAGER,
+            baseAggregatorAddress: USDG_CAPPED_ADAPTER,
+            ratioProviderAddress: SYRUPUSDG_USDG_EXCHANGE_RATE,
+            pairDescription: 'Capped SyrupUSDG / USDG / USD',
+            minimumSnapshotDelay: 7 days,
+            priceCapParams: IPriceCapAdapter.PriceCapUpdateParams({
+              snapshotRatio: 1_019635407322790450,
+              snapshotTimestamp: 1795104631, // Nov-19-2026
+              maxYearlyRatioGrowthPercent: 8_45
+            })
+          })
+        )
+      );
+  }
+
   function LUSDAdapterCode() internal pure returns (bytes memory) {
     return
       abi.encodePacked(
@@ -248,5 +272,11 @@ contract DeployDAIArbitrum is ArbitrumScript {
 contract DeployLUSDArbitrum is ArbitrumScript {
   function run() external broadcast {
     GovV3Helpers.deployDeterministic(CapAdaptersCodeArbitrum.LUSDAdapterCode());
+  }
+}
+
+contract DeploySyrupUSDGArbitrum is ArbitrumScript {
+  function run() external broadcast {
+    GovV3Helpers.deployDeterministic(CapAdaptersCodeArbitrum.syrupUSDGAdapterCode());
   }
 }
