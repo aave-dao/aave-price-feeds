@@ -47,7 +47,6 @@ arc = "${RPC_ARC}"
 
 [etherscan]
 metis = { key = "any", chainId = 1088, url = 'https://andromeda-explorer.metis.io/' }
-zksync = { key = "${ETHERSCAN_API_KEY_ZKSYNC}", chain = 324 }
 soneium = { key = "any", chainId = 1868, url = 'https://soneium.blockscout.com/api' }
 ink = { key = "any", chainId = 57073, url = 'https://explorer.inkonchain.com/api' }
 
