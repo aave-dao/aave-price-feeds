@@ -8,13 +8,12 @@ import {OneUSDFixedAdapter} from '../../src/contracts/misc-adapters/OneUSDFixedA
 import {CapAdaptersCodeEthereum} from '../../scripts/DeployEthereum.s.sol';
 
 contract OneUSDFixedAdapterUSATEthereumTest is Test {
-  address constant SENTORA_ONE_USD_ADAPTER = 0xCcE4d712CA51098e89F26f79F114132942DE9134;
   address constant USAT_ONE_USD_ADAPTER = 0xD9428a9151946F7CCbDBb2Cb7809955373aDDa90;
 
   OneUSDFixedAdapter adapter;
 
   function setUp() public {
-    vm.createSelectFork(vm.rpcUrl('mainnet'), 26557061);
+    vm.createSelectFork(vm.rpcUrl('mainnet'), 26557080);
     adapter = OneUSDFixedAdapter(
       Create2Utils.create2Deploy('USAT', CapAdaptersCodeEthereum.oneUSDFixedAdapterCode())
     );
@@ -22,7 +21,6 @@ contract OneUSDFixedAdapterUSATEthereumTest is Test {
 
   function test_address() external view {
     assertEq(address(adapter), USAT_ONE_USD_ADAPTER);
-    assertNotEq(address(adapter), SENTORA_ONE_USD_ADAPTER);
   }
 
   function test_latestAnswer() external view {
