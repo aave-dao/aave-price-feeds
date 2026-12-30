@@ -13,8 +13,13 @@ import {GovernanceV3Optimism} from 'aave-address-book/GovernanceV3Optimism.sol';
 import {GovernanceV3Scroll} from 'aave-address-book/GovernanceV3Scroll.sol';
 
 contract LongTailOracleAdaptersTest is Test {
-  function check(string memory alias_, uint256 chain, address executor) internal {
-    vm.createSelectFork(vm.rpcUrl(alias_));
+  function check(
+    string memory alias_,
+    uint256 blockNumber,
+    uint256 chain,
+    address executor
+  ) internal {
+    vm.createSelectFork(vm.rpcUrl(alias_), blockNumber);
     LongTailOracleAdapters.SpecV2[] memory v2 = LongTailOracleAdapters.specsV2(chain);
     for (uint256 i; i < v2.length; i++) checkV2(v2[i], executor);
     LongTailOracleAdapters.SpecV3[] memory v3 = LongTailOracleAdapters.specsV3(chain);
@@ -76,30 +81,30 @@ contract LongTailOracleAdaptersTest is Test {
   }
 
   function test_Ethereum() public {
-    check('mainnet', 1, GovernanceV3Ethereum.EXECUTOR_LVL_1);
+    check('mainnet', 26743979, 1, GovernanceV3Ethereum.EXECUTOR_LVL_1);
   }
 
   function test_Polygon() public {
-    check('polygon', 137, GovernanceV3Polygon.EXECUTOR_LVL_1);
+    check('polygon', 99959054, 137, GovernanceV3Polygon.EXECUTOR_LVL_1);
   }
 
   function test_Arbitrum() public {
-    check('arbitrum', 42161, GovernanceV3Arbitrum.EXECUTOR_LVL_1);
+    check('arbitrum', 538086675, 42161, GovernanceV3Arbitrum.EXECUTOR_LVL_1);
   }
 
   function test_Avalanche() public {
-    check('avalanche', 43114, GovernanceV3Avalanche.EXECUTOR_LVL_1);
+    check('avalanche', 104462121, 43114, GovernanceV3Avalanche.EXECUTOR_LVL_1);
   }
 
   function test_Celo() public {
-    check('celo', 42220, GovernanceV3Celo.EXECUTOR_LVL_1);
+    check('celo', 86743359, 42220, GovernanceV3Celo.EXECUTOR_LVL_1);
   }
 
   function test_Optimism() public {
-    check('optimism', 10, GovernanceV3Optimism.EXECUTOR_LVL_1);
+    check('optimism', 161522670, 10, GovernanceV3Optimism.EXECUTOR_LVL_1);
   }
 
   function test_Scroll() public {
-    check('scroll', 534352, GovernanceV3Scroll.EXECUTOR_LVL_1);
+    check('scroll', 37408870, 534352, GovernanceV3Scroll.EXECUTOR_LVL_1);
   }
 }
