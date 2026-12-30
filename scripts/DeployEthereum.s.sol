@@ -2,7 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {GovV3Helpers} from 'aave-helpers/GovV3Helpers.sol';
-import {EthereumScript} from 'solidity-utils/contracts/utils/ScriptUtils.sol';
+import {EthereumScript, Create2Utils} from 'solidity-utils/contracts/utils/ScriptUtils.sol';
 import {AaveV3Ethereum, AaveV3EthereumAssets} from 'aave-address-book/AaveV3Ethereum.sol';
 import {AaveV3EthereumLido, AaveV3EthereumLidoAssets} from 'aave-address-book/AaveV3EthereumLido.sol';
 import {MiscEthereum} from 'aave-address-book/MiscEthereum.sol';
@@ -1209,6 +1209,13 @@ contract DeployDiscountedMKRSKYEthereum is EthereumScript {
 contract DeployOneUSDFixedAdapterEthereum is EthereumScript {
   function run() external broadcast {
     GovV3Helpers.deployDeterministic(CapAdaptersCodeEthereum.oneUSDFixedAdapterCode());
+  }
+}
+
+contract DeployOneUSDFixedAdapterUSATEthereum is EthereumScript {
+  function run() external broadcast {
+    // custom salt: the default one already resolves to the Sentora OneUSDFixedAdapter
+    Create2Utils.create2Deploy('USAT', CapAdaptersCodeEthereum.oneUSDFixedAdapterCode());
   }
 }
 
