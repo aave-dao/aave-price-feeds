@@ -1,0 +1,31 @@
+scripts/DeployScroll.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 52-53
+scripts/DeployEthereum.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 1274-1275
+scripts/DeployAvalanche.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 109-110
+scripts/DeployArbitrum.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 279-280
+scripts/DeployOptimism.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 9-10
+scripts/DeployCelo.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 9-10
+scripts/DeployPolygon.s.sol
+  s_f609304c7acfd0::t_735e55ffabb504 43-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "1f99734ad323bbc9b0391b8f1fd950ea9e85569c",
+  "prompts": {},
+  "sessions": {
+    "s_f609304c7acfd0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0c49b-ff27-7460-b6d6-6b9f0a5b3028",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
