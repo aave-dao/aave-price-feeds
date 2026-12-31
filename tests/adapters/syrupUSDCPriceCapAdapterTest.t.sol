@@ -9,7 +9,9 @@ import {CapAdaptersCodeBase} from '../../scripts/DeployBase.s.sol';
 import {CapAdaptersCodeEthereum} from '../../scripts/DeployEthereum.s.sol';
 import {CapAdaptersCodeMonad} from '../../scripts/DeployMonad.s.sol';
 import {CapAdaptersCodeArc} from '../../scripts/DeployArc.s.sol';
+import {CapAdaptersCodeXLayer} from '../../scripts/DeployXLayer.s.sol';
 import {MiscArc} from 'aave-address-book/MiscArc.sol';
+import {AaveV3XLayer, AaveV3XLayerAssets} from 'aave-address-book/AaveV3XLayer.sol';
 
 contract syrupUSDCEthereumTest is BaseTest {
   constructor()
@@ -86,10 +88,7 @@ contract syrupUSDCArcTest is CLAdapterBaseTest {
     IPriceCapAdapter adapter = _createAdapter();
 
     assertEq(address(adapter.ACL_MANAGER()), MiscArc.ACL_MANAGER);
-    assertEq(
-      address(adapter.BASE_TO_USD_AGGREGATOR()),
-      CapAdaptersCodeArc.USDC_SVR_CAPPED_ADAPTER
-    );
+    assertEq(address(adapter.BASE_TO_USD_AGGREGATOR()), CapAdaptersCodeArc.USDC_SVR_CAPPED_ADAPTER);
     assertEq(adapter.RATIO_PROVIDER(), CapAdaptersCodeArc.SYRUPUSDC_USDC_EXCHANGE_RATE);
     assertEq(adapter.MINIMUM_SNAPSHOT_DELAY(), 7 days);
     assertEq(adapter.getMaxYearlyGrowthRatePercent(), 8_05);
@@ -98,5 +97,33 @@ contract syrupUSDCArcTest is CLAdapterBaseTest {
     int256 price = adapter.latestAnswer();
     assertGe(price, 1.18e8);
     assertLe(price, 1.19e8);
+  }
+}
+
+contract syrupUSDCXLayerTest is CLAdapterBaseTest {
+  constructor()
+    CLAdapterBaseTest(
+      CapAdaptersCodeXLayer.syrupUSDCAdapterCode(),
+      14,
+      ForkParams({network: 'xlayer', blockNumber: 77446468}),
+      'syrupUSDC_CL_XLayer'
+    )
+  {}
+
+  function test_xlayerParams() public {
+    IPriceCapAdapter adapter = _createAdapter();
+
+    assertEq(address(adapter.ACL_MANAGER()), address(AaveV3XLayer.ACL_MANAGER));
+    assertEq(address(adapter.BASE_TO_USD_AGGREGATOR()), AaveV3XLayerAssets.USDC_ORACLE);
+    assertEq(adapter.RATIO_PROVIDER(), 0x04c00259887Cc94764DF190c8D3663c765618204);
+    assertEq(adapter.MINIMUM_SNAPSHOT_DELAY(), 7 days);
+    assertEq(adapter.getMaxYearlyGrowthRatePercent(), 8_05);
+    assertEq(adapter.getSnapshotRatio(), 1_193754836047506488);
+    assertEq(adapter.getSnapshotTimestamp(), 1795030933);
+    assertEq(adapter.decimals(), 8);
+
+    int256 price = adapter.latestAnswer();
+    assertGe(price, 1.19e8);
+    assertLe(price, 1.2e8);
   }
 }
